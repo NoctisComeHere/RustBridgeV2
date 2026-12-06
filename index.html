@@ -1,139 +1,56 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0a0914">
   <title>RustBridge — Minecraft Mod Analyzer</title>
-  <meta name="description" content="Inspect Minecraft mod JAR metadata, dependencies, and mixin configurations.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <meta name="description" content="Inspect Minecraft mod JAR metadata, dependencies, and mixin configurations locally in your browser.">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <div class="ambient ambient-one"></div>
-  <div class="ambient ambient-two"></div>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
   <header class="site-header">
-    <a class="brand" href="#home" aria-label="RustBridge home">
-      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 44 38"><path d="M4 31 22 5l18 26M10 22h24M15 14h14M7 31h30M22 5v26M4 31l7-9m29 9-7-9" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-      <span>Rust<span class="gradient-text">Bridge</span></span>
-    </a>
+    <a class="brand" href="#home" aria-label="RustBridge home"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 44 38"><path d="M4 31 22 5l18 26M10 22h24M15 14h14M7 31h30M22 5v26M4 31l7-9m29 9-7-9" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Rust<span class="gradient-text">Bridge</span></span></a>
     <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false"><span></span><span></span><span></span></button>
-    <nav class="nav-links" id="navLinks">
-      <a href="#features">Features</a>
-      <a href="#how-it-works">How it works</a>
-      <a href="#compatibility">Compatibility</a>
-    </nav>
+    <nav class="nav-links" id="navLinks"><a href="#features">Features</a><a href="#how-it-works">How it works</a><a href="#compatibility">Compatibility</a></nav>
     <a class="button button-small button-primary header-cta" href="#analyzer"><span class="upload-icon">↥</span> Analyze a mod <span>→</span></a>
   </header>
-
   <main>
     <section class="hero container" id="home">
       <div class="hero-copy">
         <div class="eyebrow"><span class="cube-icon">◆</span> Minecraft Mod Analyzer <span class="status-dot"></span></div>
         <h1>Bridge the gap between Minecraft mods and your <span class="gradient-text">runtime.</span></h1>
         <p class="hero-subtitle">Inspect JAR metadata, dependencies, and mixin configurations before you test a mod.</p>
-        <div class="hero-actions">
-          <a class="button button-primary" href="#analyzer"><span class="upload-icon">↥</span> Analyze a JAR <span>→</span></a>
-          <a class="button button-ghost" href="#features"><span class="book-icon">▤</span> Explore features</a>
-        </div>
-        <div class="hero-proof"><span class="proof-check">✓</span> Local-first concept <span class="proof-separator">·</span> No account needed</div>
+        <div class="hero-actions"><a class="button button-primary" href="#analyzer"><span class="upload-icon">↥</span> Analyze a JAR <span>→</span></a><a class="button button-ghost" href="#features"><span class="book-icon">▤</span> Explore features</a></div>
+        <div class="hero-proof"><span class="proof-check">✓</span> Runs in your browser <span class="proof-separator">·</span> No file upload</div>
       </div>
       <div class="hero-visual" aria-label="Preview of a JAR analysis dashboard">
-        <div class="orbit orbit-a"></div><div class="orbit orbit-b"></div>
-        <div class="pixel-scene" aria-hidden="true">
-          <span class="pixel p1"></span><span class="pixel p2"></span><span class="pixel p3"></span><span class="pixel p4"></span>
-          <span class="voxel v1"></span><span class="voxel v2"></span><span class="voxel v3"></span><span class="voxel v4"></span><span class="voxel v5"></span>
-        </div>
-        <div class="dashboard-window">
-          <div class="window-top"><div class="window-dots"><i></i><i></i><i></i></div><span>RUSTBRIDGE / INSPECTOR</span><span class="window-menu">•••</span></div>
-          <div class="file-heading">
-            <div class="jar-icon"><span>JAR</span></div>
-            <div class="file-info"><h3>VcraftReborn.jar</h3><div class="file-tags"><span class="tag tag-purple">◆ Fabric</span><span class="tag tag-green">▰ Minecraft 1.21.11</span></div></div>
-          </div>
-          <div class="scan-line"></div>
-          <div class="result-row"><span class="result-icon good">✓</span><span>Metadata detected</span><span class="result-state">FOUND</span></div>
-          <div class="result-row"><span class="result-icon info">i</span><span>Mixin configurations</span><b>4 detected</b></div>
-          <div class="result-row"><span class="result-icon warn">!</span><span>Dependencies</span><b class="warning-text">Review needed</b></div>
-          <div class="dashboard-footer"><span><i class="tiny-pulse"></i> READY TO INSPECT</span><span>PREVIEW 01</span></div>
-        </div>
-        <div class="floating-chip chip-one"><span class="chip-symbol">⌘</span><span><b>JAR Inspector</b><small>Metadata & entry points</small></span></div>
-        <div class="floating-chip chip-two"><span class="chip-symbol green-symbol">✓</span><span><b>Dependency check</b><small>Spot missing libraries</small></span></div>
+        <div class="orbit orbit-a"></div><div class="orbit orbit-b"></div><div class="pixel-scene" aria-hidden="true"><span class="pixel p1"></span><span class="pixel p2"></span><span class="pixel p3"></span><span class="pixel p4"></span><span class="voxel v1"></span><span class="voxel v2"></span><span class="voxel v3"></span><span class="voxel v4"></span><span class="voxel v5"></span></div>
+        <div class="dashboard-window"><div class="window-top"><div class="window-dots"><i></i><i></i><i></i></div><span>RUSTBRIDGE / INSPECTOR</span><span class="window-menu">•••</span></div><div class="file-heading"><div class="jar-icon"><span>JAR</span></div><div class="file-info"><h3>ExampleMod.jar</h3><div class="file-tags"><span class="tag tag-purple">◆ Fabric</span><span class="tag tag-green">▰ Minecraft version</span></div></div></div><div class="scan-line"></div><div class="result-row"><span class="result-icon good">✓</span><span>Metadata detected</span><span class="result-state">FOUND</span></div><div class="result-row"><span class="result-icon info">i</span><span>Mixin configurations</span><b>Awaiting scan</b></div><div class="result-row"><span class="result-icon warn">!</span><span>Dependencies</span><b class="warning-text">Awaiting scan</b></div><div class="dashboard-footer"><span><i class="tiny-pulse"></i> READY TO INSPECT</span><span>PREVIEW 01</span></div></div>
+        <div class="floating-chip chip-one"><span class="chip-symbol">⌘</span><span><b>JAR Inspector</b><small>Metadata & entry points</small></span></div><div class="floating-chip chip-two"><span class="chip-symbol green-symbol">✓</span><span><b>Dependency check</b><small>Spot missing libraries</small></span></div>
       </div>
     </section>
-
     <section class="feature-grid container" id="features">
-      <a class="feature-card" href="#analyzer">
-        <span class="feature-icon"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg></span>
-        <span class="feature-copy"><strong>JAR Inspector</strong><small>Explore mod metadata, IDs, versions, and entry points.</small></span>
-        <span class="card-arrow">↗</span>
-      </a>
-      <a class="feature-card" href="#analyzer">
-        <span class="feature-icon"><svg viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 12 9 5 9-5M3 16l9 5 9-5"/></svg></span>
-        <span class="feature-copy"><strong>Dependency Check</strong><small>Review declared dependencies and version requirements.</small></span>
-        <span class="card-arrow">↗</span>
-      </a>
-      <a class="feature-card" href="#analyzer">
-        <span class="feature-icon"><svg viewBox="0 0 24 24"><path d="M9 4h6l1 3h3a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h3l1-3Z"/><path d="M9 12h6m-3-3v6"/></svg></span>
-        <span class="feature-copy"><strong>Mixin Overview</strong><small>Find mixin config files included in a mod JAR.</small></span>
-        <span class="card-arrow">↗</span>
-      </a>
+      <a class="feature-card" href="#analyzer"><span class="feature-icon"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg></span><span class="feature-copy"><strong>JAR Inspector</strong><small>Explore mod metadata, IDs, versions, and entry points.</small></span><span class="card-arrow">↗</span></a>
+      <a class="feature-card" href="#analyzer"><span class="feature-icon"><svg viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 12 9 5 9-5M3 16l9 5 9-5"/></svg></span><span class="feature-copy"><strong>Dependency Check</strong><small>Review declared dependencies and version requirements.</small></span><span class="card-arrow">↗</span></a>
+      <a class="feature-card" href="#analyzer"><span class="feature-icon"><svg viewBox="0 0 24 24"><path d="M9 4h6l1 3h3a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h3l1-3Z"/><path d="M9 12h6m-3-3v6"/></svg></span><span class="feature-copy"><strong>Mixin Overview</strong><small>Find mixin config files included in a mod JAR.</small></span><span class="card-arrow">↗</span></a>
     </section>
-
     <section class="split-section container" id="how-it-works">
-      <div class="section-copy">
-        <div class="section-kicker">WHY RUSTBRIDGE?</div>
-        <h2>Understand your mods <span class="gradient-text">before launch.</span></h2>
-        <p>Get a clearer picture of what a mod declares, what it depends on, and what might need a closer look before testing it in your setup.</p>
-        <div class="mini-points">
-          <div><span class="mini-check">✓</span><span><b>One clear report</b><small>Keep useful details in one place.</small></span></div>
-          <div><span class="mini-check">✓</span><span><b>Built for modders</b><small>Made around real mod troubleshooting.</small></span></div>
-        </div>
-      </div>
-      <div class="steps-card">
-        <div class="steps-heading"><span class="steps-icon">✳</span><div><b>How it works</b><small>Three simple steps</small></div></div>
-        <div class="step"><span class="step-number">01</span><div><b>Choose a JAR file</b><small>Select a mod from your device.</small></div><span class="step-check">↗</span></div>
-        <div class="step"><span class="step-number">02</span><div><b>Inspect its contents</b><small>Read supported metadata and config files.</small></div><span class="step-check">↗</span></div>
-        <div class="step"><span class="step-number">03</span><div><b>Review the report</b><small>Use the findings to guide compatibility checks.</small></div><span class="step-check">↗</span></div>
-      </div>
+      <div class="section-copy"><div class="section-kicker">WHY RUSTBRIDGE?</div><h2>Understand your mods <span class="gradient-text">before launch.</span></h2><p>Get a clearer picture of what a mod declares, what it depends on, and what might need a closer look before testing it in your setup.</p><div class="mini-points"><div><span class="mini-check">✓</span><span><b>One clear report</b><small>Keep useful details in one place.</small></span></div><div><span class="mini-check">✓</span><span><b>Built for modders</b><small>Made around real mod troubleshooting.</small></span></div></div></div>
+      <div class="steps-card"><div class="steps-heading"><span class="steps-icon">✳</span><div><b>How it works</b><small>Three simple steps</small></div></div><div class="step"><span class="step-number">01</span><div><b>Choose a JAR file</b><small>Select a mod from your device.</small></div><span class="step-check">↗</span></div><div class="step"><span class="step-number">02</span><div><b>Inspect its contents</b><small>Read supported metadata and config files.</small></div><span class="step-check">↗</span></div><div class="step"><span class="step-number">03</span><div><b>Review the report</b><small>Use the findings to guide compatibility checks.</small></div><span class="step-check">↗</span></div></div>
     </section>
-
     <section class="analyzer-section container" id="analyzer">
-      <div class="analyzer-intro">
-        <div class="section-kicker">TRY THE INTERFACE</div>
-        <h2>Your next mod, <span class="gradient-text">under the microscope.</span></h2>
-        <p>This first UI build previews the upload flow. Real JAR parsing and compatibility checks will be added next.</p>
-      </div>
-      <div class="upload-panel" id="dropZone">
-        <input type="file" id="jarInput" accept=".jar,application/java-archive" hidden>
-        <div class="upload-art">↥</div>
-        <h3>Drop your mod JAR here</h3>
-        <p>or choose a file from your device</p>
-        <button class="button button-primary" id="chooseFile">Choose .jar file</button>
-        <small class="upload-note">UI preview only · Files are not uploaded to a server</small>
-        <div class="selected-file" id="selectedFile" hidden></div>
+      <div class="analyzer-intro"><div class="section-kicker">LIVE JAR ANALYZER</div><h2>Your next mod, <span class="gradient-text">under the microscope.</span></h2><p>Select a mod JAR to inspect supported metadata, declared dependencies, and mixin config files. Analysis runs locally in your browser.</p><div class="privacy-note"><span>◈</span> Your JAR stays on your device in this build.</div></div>
+      <div class="analyzer-column">
+        <div class="upload-panel" id="dropZone"><input type="file" id="jarInput" accept=".jar,application/java-archive" hidden><div class="upload-art">↥</div><h3>Drop your mod JAR here</h3><p>or choose a file from your device</p><button class="button button-primary" id="chooseFile" type="button">Choose .jar file</button><small class="upload-note">JAR / ZIP-based mod archives supported</small><div class="selected-file" id="selectedFile" hidden></div></div>
+        <div class="report-panel" id="reportPanel" hidden aria-live="polite"></div>
       </div>
     </section>
-
-    <section class="compat-section container" id="compatibility">
-      <div class="compat-panel">
-        <div class="compat-symbol">⌁</div>
-        <div><div class="section-kicker">COMPATIBILITY, WITHOUT THE GUESSWORK</div><h2>Analysis is a first step.<br><span class="gradient-text">Porting is a separate challenge.</span></h2><p>Metadata can reveal useful clues, but it cannot guarantee a mod will work in every launcher or runtime. RustBridge will clearly separate detected facts from compatibility estimates.</p></div>
-      </div>
-    </section>
-
-    <section class="faq-section container" id="faq">
-      <div class="faq-heading"><div class="section-kicker">GOT QUESTIONS?</div><h2>Frequently asked <span class="gradient-text">questions.</span></h2></div>
-      <div class="faq-list">
-        <details><summary>Can RustBridge convert any Java mod into Rust?<span>＋</span></summary><p>No. Java mods often depend on Minecraft internals, mod loaders, and Java APIs. Automatic conversion is not guaranteed; some mods may need to be ported or rewritten.</p></details>
-        <details><summary>Will the analyzer upload my JAR?<span>＋</span></summary><p>This UI prototype does not upload files. The real analyzer should explain clearly whether processing happens locally or on a server before users submit anything.</p></details>
-        <details><summary>Does a clean report guarantee a mod will work?<span>＋</span></summary><p>No. Metadata checks can identify clues and missing declarations, but runtime, loader, renderer, and API compatibility still need testing.</p></details>
-      </div>
-    </section>
+    <section class="compat-section container" id="compatibility"><div class="compat-panel"><div class="compat-symbol">⌁</div><div><div class="section-kicker">COMPATIBILITY, WITHOUT THE GUESSWORK</div><h2>Analysis is a first step.<br><span class="gradient-text">Porting is a separate challenge.</span></h2><p>Metadata can reveal useful clues, but it cannot guarantee a mod will work in every launcher or runtime. This analyzer reports what it detects; it does not certify compatibility or convert Java code to Rust.</p></div></div></section>
+    <section class="faq-section container" id="faq"><div class="faq-heading"><div class="section-kicker">GOT QUESTIONS?</div><h2>Frequently asked <span class="gradient-text">questions.</span></h2></div><div class="faq-list"><details><summary>Can RustBridge convert any Java mod into Rust?<span>＋</span></summary><p>No. Java mods often depend on Minecraft internals, mod loaders, and Java APIs. Automatic conversion is not guaranteed; some mods may need to be ported or rewritten.</p></details><details><summary>Will the analyzer upload my JAR?<span>＋</span></summary><p>This version reads the selected archive locally in your browser. It does not send the JAR file to a RustBridge server.</p></details><details><summary>Does a clean report guarantee a mod will work?<span>＋</span></summary><p>No. Metadata checks can identify clues, but runtime, loader, renderer, and API compatibility still need testing.</p></details></div></section>
   </main>
-
   <footer class="site-footer container"><a class="brand footer-brand" href="#home"><span class="brand-mark"><svg viewBox="0 0 44 38"><path d="M4 31 22 5l18 26M10 22h24M15 14h14M7 31h30M22 5v26M4 31l7-9m29 9-7-9" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Rust<span class="gradient-text">Bridge</span></span></a><p>Built for curious Minecraft modders.</p><span class="footer-status"><i class="tiny-pulse"></i> EARLY BUILD</span></footer>
-  <script src="script.js"></script>
-</body>
-</html>
+  <script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script><script src="script.js"></script>
+</body></html>
